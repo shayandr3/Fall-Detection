@@ -1,0 +1,40 @@
+# Brings up the API + a PostgreSQL database together.
+#
+#   docker compose up --build
+#
+# The API auto-creates tables on startup (init_db). Setting DATABASE_URL is all
+# it takes to switch the app from local SQLite to Postgres — no code changes.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: fall_detection
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d fall_detection"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://admin:secret@postgres:5432/fall_detection
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount trained artifacts in read-only so the container can load models
+      # without baking them into the image.
+      - ./artifacts:/app/artifacts:ro
+
+volumes:
+  pgdata:

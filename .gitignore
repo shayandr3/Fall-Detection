@@ -1,0 +1,29 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Virtual environment ---
+fall_env/
+venv/
+.venv/
+
+# --- Local database ---
+*.db
+*.sqlite3
+
+# --- ML / experiment artifacts ---
+mlruns/
+artifacts/*.pt
+artifacts/*.joblib
+data/processed/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Local assistant / tooling ---
+.claude/

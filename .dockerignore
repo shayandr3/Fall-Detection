@@ -1,0 +1,14 @@
+# Keep the image small / build context clean.
+fall_env/
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+.gitignore
+notebooks/
+data/raw/
+data/processed/
+*.db
+mlruns/
+.dockerignore
+README.md
